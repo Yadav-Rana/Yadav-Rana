@@ -7,7 +7,6 @@
   <li>I’m looking for help with system design fundamentals and backend optimization.</li>
   <li>I’m currently learning more about React, Node.js, and system design fundamentals.</li>
   <li>Ask me about full-stack development, MERN projects, or building scalable apps.</li>
-  <li>Fun fact: I can work with any tech stack related to web and software development!</li>
 <ul>
 
 
