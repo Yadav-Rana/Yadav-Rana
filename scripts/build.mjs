@@ -4,9 +4,7 @@
 //
 // It needs a GitHub token to read the contribution calendars. It uses GH_TOKEN
 // or GITHUB_TOKEN if set, otherwise it asks the GitHub CLI (`gh auth token`).
-// No dependencies. Icons are vendored in scripts/icons.json. The portrait is
-// scripts/portrait.json: my profile picture sampled once on a 44 by 44 grid,
-// with a class (skin, hair, cloth) and a brightness for every cell.
+// No dependencies. Icons are vendored in scripts/icons.json.
 
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -16,7 +14,6 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'assets');
 const ICONS = JSON.parse(readFileSync(join(ROOT, 'scripts', 'icons.json'), 'utf8'));
-const PORTRAIT = JSON.parse(readFileSync(join(ROOT, 'scripts', 'portrait.json'), 'utf8'));
 
 // ---------------------------------------------------------------- content ---
 
@@ -71,7 +68,7 @@ const PROJECTS = [
     stack: 'Next.js · TypeScript · Express · MongoDB · Gemini',
   },
   {
-    slug: 'sehat-sathi', icon: 'heart-pulse', eyebrow: 'MCA CAPSTONE · HEALTH', title: 'Sehat Sathi', status: 'private',
+    slug: 'sehat-sathi', icon: 'heart-pulse', eyebrow: 'MCA CAPSTONE · HEALTH', title: 'Sehat Sathi', status: 'public',
     text: 'Reads messy lab reports and prescriptions, logs vitals by voice, and gives your doctor a clear trend summary. In progress.',
     stack: 'Next.js · FastAPI · Postgres · OCR · Whisper',
   },
@@ -289,55 +286,156 @@ ${lines}
 </svg>`;
 }
 
-// A halftone of the profile picture on the same kind of dot grid. Dot size
-// carries brightness: bright is big on the dark card, dark is big on the light
-// one. It prints row by row, then a scan line passes over it every few seconds.
-function portrait(t, mode) {
-  const n = PORTRAIT.size, pitch = 10, S = n * pitch, step = 40, loop = 7;
-  const size = mode === 'dark'
-    ? { s: (v) => 0.13 + 0.33 * v, h: (v) => 0.23 + 0.1 * v, c: (v) => 0.11 + 0.33 * v }
-    : { s: (v) => 0.45 - 0.29 * v, h: (v) => 0.46 - 0.3 * v, c: (v) => 0.46 - 0.36 * v };
-  const fill = { s: t.accent, h: mode === 'dark' ? t.muted : t.ink, c: t.ink };
-  const inside = (i, j) => Math.hypot(i + 0.5 - n / 2, j + 0.5 - n / 2) < n / 2 - 0.4;
+// The mascot from my portfolio: a penguin on a round dot-matrix screen. The
+// dots never move, they only grow and shrink. It is the same model the site
+// uses (a handful of ovals posed by maths), played through a fixed script of
+// what it does there when left alone, then baked into one animation per dot.
+// The screen is paper-coloured in light and dark mode alike, as on the site.
+function penguin() {
+  const t = THEMES.light;
+  const GRID = 26, HALF = GRID / 2, GROUND = 22.6, SCALE = 0.92, EDGE = 0.9;
+  // A coarse unit keeps every radius a whole number, which keeps the file small.
+  const pitch = 100, S = GRID * pitch, full = pitch * 0.47, faint = pitch * 0.13;
+  const LOOP = 20, RATE = 60, EVERY = 6; // seconds, physics steps a second, steps per sample
+  const TAU = Math.PI * 2;
+  const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
+  const cover = (d) => clamp(0.5 - d / EDGE, 0, 1);
+  const oval = (x, y, cx, cy, rx, ry) => (Math.hypot((x - cx) / rx, (y - cy) / ry) - 1) * Math.min(rx, ry);
+  const smooth = (lo, hi, v) => { const k = clamp((v - lo) / (hi - lo), 0, 1); return k * k * (3 - 2 * k); };
+  const ease = (from, to, rate, dt) => from + (to - from) * (1 - Math.exp(-rate * dt));
 
-  let lattice = '', rows = '';
-  for (let j = 0; j < n; j++) {
-    lattice += `<path d="M${pitch / 2} ${j * pitch + pitch / 2}H${S}"/>`;
-    const dots = { s: '', h: '', c: '' };
-    for (let i = 0; i < n; i++) {
-      const kind = PORTRAIT.classes[j][i];
-      if (kind === '.' || !inside(i, j)) continue;
-      const v = parseInt(PORTRAIT.tones[j][i], 16) / 15;
-      dots[kind] += `<circle cx="${i * pitch + pitch / 2}" cy="${j * pitch + pitch / 2}" r="${r1(size[kind](v) * pitch)}"/>`;
-    }
-    const groups = Object.entries(dots).filter(([, d]) => d).map(([kind, d]) => `<g fill="${fill[kind]}">${d}</g>`).join('');
-    if (groups) rows += `<g class="row" style="animation-delay:${j * step}ms"><g class="scan" style="animation-delay:${j * step}ms">${groups}</g></g>`;
+  // What it does, in seconds from the start of the loop.
+  const HOPS = [0.5, 11];
+  const BLINKS = [1.8, 5.8, 8.9, 14.4, 18.6];
+  const ACTS = [
+    { kind: 'look', from: 2.4, to: 3.9, side: 1 },
+    { kind: 'flap', from: 4.6, to: 5.3 },
+    { kind: 'wander', from: 6.2, to: 8.4, home: 2.2 },
+    { kind: 'look', from: 9.2, to: 10.7, side: -1 },
+    { kind: 'wander', from: 11.8, to: 14, home: 0 },
+  ];
+  const FLING = [15.2, 16.1]; // as if the page were flung: it drops onto its belly and slides
+
+  const dots = [];
+  for (let j = 0; j < GRID; j++) for (let i = 0; i < GRID; i++) {
+    if (Math.hypot(i + 0.5 - HALF, j + 0.5 - HALF) <= HALF - 0.75) dots.push({ x: i + 0.5, y: j + 0.5, ink: [], orange: [] });
   }
-  const stars = [[6, 13], [38, 9], [8, 27], [36, 21], [12, 6], [33, 4], [4, 20], [39, 27]]
-    .filter(([i, j]) => PORTRAIT.classes[j][i] === '.' && inside(i, j))
-    .map(([i, j], k) => `<circle class="star" cx="${i * pitch + pitch / 2}" cy="${j * pitch + pitch / 2}" r="2" style="animation-delay:${r1(k * 0.9)}s"/>`).join('');
-  const pass = r1((n * step) / (loop * 10)); // share of the loop the scan line needs
 
-  return `${svgOpen(S, S, `Dot-matrix portrait of ${HEADER.name}`)}
-<style>
-.row{animation:print .16s linear both}
-@keyframes print{0%,45%{opacity:0}50%,95%{opacity:.5}96%,100%{opacity:1}}
-.scan{opacity:.8;animation:scan ${loop}s linear infinite}
-@keyframes scan{0%{opacity:1}9%,100%{opacity:.8}}
-.line{opacity:0;animation:line ${loop}s linear infinite}
-@keyframes line{0%{transform:translateY(0);opacity:.5;animation-timing-function:steps(${n},end)}${pass}%{transform:translateY(${S}px);opacity:.5}${r1(pass + 0.1)}%,100%{transform:translateY(${S}px);opacity:0}}
-.star{animation:twinkle 5.6s ease-in-out infinite}
-@keyframes twinkle{0%,100%{opacity:.1}50%{opacity:1}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}.scan{opacity:1}}
-</style>
-<defs><clipPath id="round"><circle cx="${S / 2}" cy="${S / 2}" r="${S / 2 - 1}"/></clipPath></defs>
-<circle cx="${S / 2}" cy="${S / 2}" r="${S / 2 - 0.5}" fill="${t.card}" stroke="${t.border}"/>
-<g clip-path="url(#round)">
-<g stroke="${t.ink}" stroke-opacity=".16" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="0 ${pitch}">${lattice}</g>
-<g fill="${t.accent}">${stars}</g>
-${rows}
-<rect class="line" x="0" y="${pitch / 2 - 0.75}" width="${S}" height="1.5" fill="${t.accent}"/>
-</g>
+  // The size of every dot for one pose.
+  function sample(p) {
+    const angle = p.roll + p.tilt * 1.32, cos = Math.cos(angle), sin = Math.sin(angle);
+    const lift = 8 * SCALE * Math.abs(p.tilt), ox = HALF + p.x, oy = GROUND - p.hop + lift * 0.25;
+    const tall = p.squash, wide = 1 / Math.sqrt(tall);
+    const lx = p.lookX, ly = p.lookY, headX = lx * 0.55, headY = -15.4 + ly * 0.35, eyeX = 1.9, open = 1 - p.blink;
+    const aL = 0.3 + p.flapL * 1.5, aR = 0.3 + p.flapR * 1.5;
+    const flipper = (u, v, side, dx, dy) => {
+      const wx = u - (side * 5 + dx * 3.3), wy = v - (-12.2 + dy * 3.3);
+      return (Math.hypot((wx * dx + wy * dy) / 3.8, (wx * -dy + wy * dx) / 1.2) - 1) * 1.2;
+    };
+    for (const d of dots) {
+      const rx = d.x - ox, ry = d.y - (oy - lift);
+      const u = (rx * cos + ry * sin) / wide / SCALE, v = (-rx * sin + ry * cos - lift) / tall / SCALE;
+      const dark = Math.max(
+        cover(oval(u, v, 0, -7.9, 6, 7.7)), cover(oval(u, v, headX, headY, 4.7, 4.6)),
+        cover(flipper(u, v, -1, -Math.sin(aL), Math.cos(aL))), cover(flipper(u, v, 1, Math.sin(aR), Math.cos(aR))),
+      );
+      const belly = cover(oval(u, v, lx * 0.35, -6.4, 3.9, 5.3)); // small dots, a lighter tone than the back
+      const eyes = open * Math.max(
+        cover(oval(u, v, headX - eyeX + lx * 0.9, headY + 0.1 + ly * 0.7, 1.05, 1.05)),
+        cover(oval(u, v, headX + eyeX + lx * 0.9, headY + 0.1 + ly * 0.7, 1.05, 1.05)),
+      );
+      const orange = Math.max(
+        cover(oval(u, v, headX + lx * 0.9, headY + 2.4 + ly * 0.5, 1.4, 0.95)),
+        cover(oval(u, v, -2.7, -0.3 - p.stepL * 1.4, 1.9, 1)), cover(oval(u, v, 2.7, -0.3 - p.stepR * 1.4, 1.9, 1)),
+      );
+      const ink = dark * (1 - belly * 0.88) * (1 - eyes) * (1 - orange);
+      d.orange.push(orange > 0.12 ? full * Math.sqrt(orange) : 0);
+      d.ink.push(orange <= 0.12 && ink > 0.05 ? full * Math.sqrt(ink) : 0);
+    }
+  }
+
+  // Play the script through the same easing and hop physics as the site.
+  const p = { x: 0, hop: 0, roll: 0, tilt: 0, squash: 1, lookX: 0, lookY: 0, blink: 0, flapL: 0, flapR: 0, stepL: 0, stepR: 0 };
+  let speed = 0, stride = 0, walk = 0, rise = 0, squashSpeed = 0, home = 0;
+  const dt = 1 / RATE;
+  for (let n = 0; n <= LOOP * RATE; n++) {
+    const now = n * dt;
+    if (n % EVERY === 0) sample(p);
+    if (HOPS.some((h) => Math.abs(h - now) < dt / 2) && p.hop < 0.05) rise = 15;
+    const act = ACTS.find((a) => now >= a.from && now < a.to);
+    const flung = now >= FLING[0] && now < FLING[1];
+    speed = ease(speed, flung ? 4.6 : 0, flung ? 30 : 9, dt);
+    if (flung) stride += speed * 1000 * dt * 0.032;
+    walk = ease(walk, flung ? 1 : 0, flung ? 14 : 6, dt);
+    const sliding = smooth(2.2, 4.2, Math.abs(speed)) * Math.sign(speed);
+    p.tilt = ease(p.tilt, sliding, sliding ? 10 : 4.5, dt);
+    const upright = 1 - Math.abs(p.tilt);
+    let look = 0, flap = 0, strolling = false;
+    if (act) {
+      const k = (now - act.from) / (act.to - act.from);
+      if (act.kind === 'look') look = Math.sin(k * TAU) * act.side;
+      if (act.kind === 'flap') flap = Math.sin(k * Math.PI * 4) > 0 ? 1 : 0;
+      if (act.kind === 'wander') { home = act.home; strolling = Math.abs(p.x - home) > 0.15; }
+    }
+    if (strolling) { stride += dt * 9; p.x += Math.sign(home - p.x) * dt * 2.6; }
+    else if (!act || act.kind !== 'wander') { if (flung) home = 0; p.x = ease(p.x, home - p.tilt * 1.5, 5, dt); }
+    const gait = Math.max(walk, strolling ? 1 : 0) * upright, swing = Math.sin(stride);
+    p.roll = ease(p.roll, swing * 0.17 * gait, 22, dt);
+    p.stepL = ease(p.stepL, Math.max(0, swing) * gait, 26, dt);
+    p.stepR = ease(p.stepR, Math.max(0, -swing) * gait, 26, dt);
+    p.lookX = ease(p.lookX, flung ? 0 : look, 11, dt);
+    p.lookY = ease(p.lookY, flung ? clamp(speed * 1.6, -1, 1) : 0, 11, dt);
+    const raised = Math.max(p.hop > 0.3 ? 1 : 0, Math.abs(p.tilt) * 0.22, flap);
+    p.flapL = ease(p.flapL, Math.max(raised, Math.max(0, -swing) * gait * 0.35), 20, dt);
+    p.flapR = ease(p.flapR, Math.max(raised, Math.max(0, swing) * gait * 0.35), 20, dt);
+    if (rise !== 0 || p.hop > 0) {
+      rise -= 62 * dt; p.hop += rise * dt;
+      if (p.hop <= 0) { if (rise < -5) squashSpeed -= 2.6; p.hop = 0; rise = 0; } // lands with a squash
+    }
+    squashSpeed += (1 - p.squash) * 260 * dt; squashSpeed *= Math.exp(-13 * dt);
+    p.squash = clamp(p.squash + squashSpeed * dt, 0.7, 1.25);
+    p.blink = BLINKS.some((b) => now >= b && now < b + 0.13) ? 1 : 0;
+  }
+
+  // Keep only the samples needed to redraw a dot's size to within a hair.
+  const TOLERANCE = pitch * 0.04;
+  function keys(series) {
+    const last = series.length - 1, keep = new Set([0, last]);
+    const split = (a, b) => {
+      let worst = 0, at = -1;
+      for (let k = a + 1; k < b; k++) {
+        const err = Math.abs(series[k] - (series[a] + ((series[b] - series[a]) * (k - a)) / (b - a)));
+        if (err > worst) { worst = err; at = k; }
+      }
+      if (worst > TOLERANCE) { keep.add(at); split(a, at); split(at, b); }
+    };
+    split(0, last);
+    return [...keep].sort((a, b) => a - b);
+  }
+  const at = (d) => `cx="${d.x * pitch}" cy="${d.y * pitch}"`;
+  const live = (layer) => dots.map((d) => {
+    const series = d[layer], last = series.length - 1;
+    series[last] = series[0]; // the loop closes exactly
+    const lo = Math.min(...series), hi = Math.max(...series);
+    if (hi < 1) return '';
+    if (hi - lo < TOLERANCE) return `<circle ${at(d)} r="${Math.round(series[0])}"/>`;
+    const k = keys(series);
+    return `<circle ${at(d)} r="${Math.round(series[0])}"><animate attributeName="r" dur="${LOOP}s" repeatCount="indefinite" keyTimes="${k.map((n) => +(n / last).toFixed(3)).join(';')}" values="${k.map((n) => Math.round(series[n])).join(';')}"/></circle>`;
+  }).join('');
+  const still = (layer) => dots.map((d) => (d[layer][0] >= 1 ? `<circle ${at(d)} r="${Math.round(d[layer][0])}"/>` : '')).join('');
+  // The unlit dots: one dashed line per row, with a dot at every grid step.
+  let lattice = '';
+  for (let j = 0; j < GRID; j++) {
+    const row = dots.filter((d) => d.y === j + 0.5);
+    if (row.length) lattice += `<path d="M${row[0].x * pitch} ${row[0].y * pitch}H${row.at(-1).x * pitch}"/>`;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" viewBox="0 0 ${S} ${S}" role="img" aria-label="A dot-matrix penguin that blinks, looks around, waddles, hops and slides on its belly">
+<style>.still{display:none}@media (prefers-reduced-motion:reduce){.live{display:none}.still{display:inline}}</style>
+<circle cx="${S / 2}" cy="${S / 2}" r="${S / 2 - 10}" fill="${t.card}" stroke="${t.ink}" stroke-width="15"/>
+<g stroke="${t.ink}" stroke-opacity=".2" stroke-width="${faint * 2}" stroke-linecap="round" stroke-dasharray="0 ${pitch}">${lattice}</g>
+<g class="live"><g fill="${t.ink}">${live('ink')}</g><g fill="${t.accent}">${live('orange')}</g></g>
+<g class="still"><g fill="${t.ink}">${still('ink')}</g><g fill="${t.accent}">${still('orange')}</g></g>
 </svg>`;
 }
 
@@ -487,12 +585,12 @@ for (const file of readdirSync(OUT)) if (file.endsWith('.svg')) rmSync(join(OUT,
 const write = (name, svg) => writeFileSync(join(OUT, name), svg.replace(/\n+/g, '\n'));
 for (const [mode, t] of Object.entries(THEMES)) {
   write(`header-${mode}.svg`, header(t));
-  write(`portrait-${mode}.svg`, portrait(t, mode));
   write(`activity-${mode}.svg`, activity(t, stats));
   for (const p of PROJECTS) write(`project-${p.slug}-${mode}.svg`, project(t, p));
   STACK.forEach((g, i) => write(`stack-${g.slug}-${mode}.svg`, stack(t, g, i)));
   for (const b of BUTTONS) write(`btn-${b.slug}-${mode}.svg`, button(t, b));
 }
 for (const [slug, name] of Object.entries(README_ICONS)) write(`icon-${slug}.svg`, readmeIcon(name));
+write('penguin.svg', penguin());
 
 console.log(`Built ${readdirSync(OUT).length} images up to ${lastDay} (${stats.days.length} days, ${stats.months.length} months).`);

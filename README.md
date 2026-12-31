@@ -7,7 +7,7 @@
 </p>
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/portrait-dark.svg"><img src="assets/portrait-light.svg" align="right" width="180" height="180" alt="Dot-matrix portrait of Yadav Rana"></picture>
+<a href="https://yadav-rana.vercel.app"><img src="assets/penguin.svg" align="right" width="180" height="180" alt="A dot-matrix penguin, the mascot from my portfolio. It blinks, looks around, waddles, hops and slides on its belly."></a>
 I'm a founding full-stack engineer at <b>Lexi</b> (YC '25), an AI platform for legal work. I joined in July 2025 as one of the first engineers, which has meant working wherever the product needed me: the web app, the mobile app, the backend, the AI agents and the website.
 </p>
 
@@ -40,7 +40,7 @@ What I build after hours, mostly to find out how something works.
 
 <p>
 <a href="https://github.com/Yadav-Rana/LearnInsight"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-learninsight-dark.svg"><img src="assets/project-learninsight-light.svg" width="416" alt="LearnInsight. Teachers upload a syllabus and Gemini turns it into quizzes. Every teacher runs a private classroom and sees where each student is stuck. Next.js, TypeScript, Express, MongoDB, Gemini."></picture></a>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-sehat-sathi-dark.svg"><img src="assets/project-sehat-sathi-light.svg" width="416" alt="Sehat Sathi, my MCA capstone, in progress in a private repository. Reads messy lab reports and prescriptions, logs vitals by voice, and gives your doctor a clear trend summary. Next.js, FastAPI, Postgres, OCR, Whisper."></picture>
+<a href="https://github.com/Yadav-Rana/Capstone-Project"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-sehat-sathi-dark.svg"><img src="assets/project-sehat-sathi-light.svg" width="416" alt="Sehat Sathi, my MCA capstone, in progress. Reads messy lab reports and prescriptions, logs vitals by voice, and gives your doctor a clear trend summary. Next.js, FastAPI, Postgres, OCR, Whisper."></picture></a>
 <a href="https://github.com/Yadav-Rana/IDS-With-ML"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-ids-with-ml-dark.svg"><img src="assets/project-ids-with-ml-light.svg" width="416" alt="IDS with ML. Flags network traffic as normal or attack. A Random Forest pipeline on NSL-KDD, cut from 122 features to 25, behind a FastAPI service. Python, scikit-learn, FastAPI, React."></picture></a>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-mini-waf-dark.svg"><img src="assets/project-mini-waf-light.svg" width="416" alt="Mini Web Application Firewall, in a private repository. A reverse proxy that inspects every request and response: SQL injection, XSS, path traversal, rate limits and data-leak masking. Python, Flask, Docker."></picture>
 </p>
