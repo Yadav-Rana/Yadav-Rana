@@ -1,13 +1,13 @@
-<a href="https://yadav-rana.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img src="assets/header-light.svg" width="100%" alt="Yadav Rana. Founding full-stack engineer at Lexi (YC '25)."></picture></a>
+<a href="https://theunorthodox.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img src="assets/header-light.svg" width="100%" alt="Yadav Rana. Founding full-stack engineer at Lexi (YC '25)."></picture></a>
 
 <p>
-<a href="https://yadav-rana.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><img src="assets/btn-portfolio-light.svg" width="148" height="40" alt="Portfolio"></picture></a>
+<a href="https://theunorthodox.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><img src="assets/btn-portfolio-light.svg" width="148" height="40" alt="Portfolio"></picture></a>
 <a href="https://linkedin.com/in/yadav-rana"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" width="148" height="40" alt="LinkedIn"></picture></a>
 <a href="mailto:yadav.rana@outlook.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><img src="assets/btn-email-light.svg" width="148" height="40" alt="Email"></picture></a>
 </p>
 
 <p>
-<a href="https://yadav-rana.vercel.app"><img src="assets/penguin.svg" align="right" width="180" height="180" alt="A dot-matrix penguin, the mascot from my portfolio. It blinks, looks around, waddles, hops and slides on its belly."></a>
+<a href="https://theunorthodox.vercel.app"><img src="assets/penguin.svg" align="right" width="180" height="180" alt="A dot-matrix penguin, the mascot from my portfolio. It blinks, looks around, waddles, hops and slides on its belly."></a>
 I'm a founding full-stack engineer at <b>Lexi</b> (YC '25), an AI platform for legal work. I joined in July 2025 as one of the first engineers, which has meant working wherever the product needed me: the web app, the mobile app, the backend, the AI agents and the website.
 </p>
 
