@@ -4,7 +4,9 @@
 //
 // It needs a GitHub token to read the contribution calendars. It uses GH_TOKEN
 // or GITHUB_TOKEN if set, otherwise it asks the GitHub CLI (`gh auth token`).
-// No dependencies. Icons are vendored in scripts/icons.json.
+// No dependencies. Icons are vendored in scripts/icons.json. The portrait is
+// scripts/portrait.json: my profile picture sampled once on a 44 by 44 grid,
+// with a class (skin, hair, cloth) and a brightness for every cell.
 
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -14,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'assets');
 const ICONS = JSON.parse(readFileSync(join(ROOT, 'scripts', 'icons.json'), 'utf8'));
+const PORTRAIT = JSON.parse(readFileSync(join(ROOT, 'scripts', 'portrait.json'), 'utf8'));
 
 // ---------------------------------------------------------------- content ---
 
@@ -286,6 +289,58 @@ ${lines}
 </svg>`;
 }
 
+// A halftone of the profile picture on the same kind of dot grid. Dot size
+// carries brightness: bright is big on the dark card, dark is big on the light
+// one. It prints row by row, then a scan line passes over it every few seconds.
+function portrait(t, mode) {
+  const n = PORTRAIT.size, pitch = 10, S = n * pitch, step = 40, loop = 7;
+  const size = mode === 'dark'
+    ? { s: (v) => 0.13 + 0.33 * v, h: (v) => 0.23 + 0.1 * v, c: (v) => 0.11 + 0.33 * v }
+    : { s: (v) => 0.45 - 0.29 * v, h: (v) => 0.46 - 0.3 * v, c: (v) => 0.46 - 0.36 * v };
+  const fill = { s: t.accent, h: mode === 'dark' ? t.muted : t.ink, c: t.ink };
+  const inside = (i, j) => Math.hypot(i + 0.5 - n / 2, j + 0.5 - n / 2) < n / 2 - 0.4;
+
+  let lattice = '', rows = '';
+  for (let j = 0; j < n; j++) {
+    lattice += `<path d="M${pitch / 2} ${j * pitch + pitch / 2}H${S}"/>`;
+    const dots = { s: '', h: '', c: '' };
+    for (let i = 0; i < n; i++) {
+      const kind = PORTRAIT.classes[j][i];
+      if (kind === '.' || !inside(i, j)) continue;
+      const v = parseInt(PORTRAIT.tones[j][i], 16) / 15;
+      dots[kind] += `<circle cx="${i * pitch + pitch / 2}" cy="${j * pitch + pitch / 2}" r="${r1(size[kind](v) * pitch)}"/>`;
+    }
+    const groups = Object.entries(dots).filter(([, d]) => d).map(([kind, d]) => `<g fill="${fill[kind]}">${d}</g>`).join('');
+    if (groups) rows += `<g class="row" style="animation-delay:${j * step}ms"><g class="scan" style="animation-delay:${j * step}ms">${groups}</g></g>`;
+  }
+  const stars = [[6, 13], [38, 9], [8, 27], [36, 21], [12, 6], [33, 4], [4, 20], [39, 27]]
+    .filter(([i, j]) => PORTRAIT.classes[j][i] === '.' && inside(i, j))
+    .map(([i, j], k) => `<circle class="star" cx="${i * pitch + pitch / 2}" cy="${j * pitch + pitch / 2}" r="2" style="animation-delay:${r1(k * 0.9)}s"/>`).join('');
+  const pass = r1((n * step) / (loop * 10)); // share of the loop the scan line needs
+
+  return `${svgOpen(S, S, `Dot-matrix portrait of ${HEADER.name}`)}
+<style>
+.row{animation:print .16s linear both}
+@keyframes print{0%,45%{opacity:0}50%,95%{opacity:.5}96%,100%{opacity:1}}
+.scan{opacity:.8;animation:scan ${loop}s linear infinite}
+@keyframes scan{0%{opacity:1}9%,100%{opacity:.8}}
+.line{opacity:0;animation:line ${loop}s linear infinite}
+@keyframes line{0%{transform:translateY(0);opacity:.5;animation-timing-function:steps(${n},end)}${pass}%{transform:translateY(${S}px);opacity:.5}${r1(pass + 0.1)}%,100%{transform:translateY(${S}px);opacity:0}}
+.star{animation:twinkle 5.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.1}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.scan{opacity:1}}
+</style>
+<defs><clipPath id="round"><circle cx="${S / 2}" cy="${S / 2}" r="${S / 2 - 1}"/></clipPath></defs>
+<circle cx="${S / 2}" cy="${S / 2}" r="${S / 2 - 0.5}" fill="${t.card}" stroke="${t.border}"/>
+<g clip-path="url(#round)">
+<g stroke="${t.ink}" stroke-opacity=".16" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="0 ${pitch}">${lattice}</g>
+<g fill="${t.accent}">${stars}</g>
+${rows}
+<rect class="line" x="0" y="${pitch / 2 - 0.75}" width="${S}" height="1.5" fill="${t.accent}"/>
+</g>
+</svg>`;
+}
+
 function activity(t, s) {
   const W = 840, P = 28;
   let out = '';
@@ -432,6 +487,7 @@ for (const file of readdirSync(OUT)) if (file.endsWith('.svg')) rmSync(join(OUT,
 const write = (name, svg) => writeFileSync(join(OUT, name), svg.replace(/\n+/g, '\n'));
 for (const [mode, t] of Object.entries(THEMES)) {
   write(`header-${mode}.svg`, header(t));
+  write(`portrait-${mode}.svg`, portrait(t, mode));
   write(`activity-${mode}.svg`, activity(t, stats));
   for (const p of PROJECTS) write(`project-${p.slug}-${mode}.svg`, project(t, p));
   STACK.forEach((g, i) => write(`stack-${g.slug}-${mode}.svg`, stack(t, g, i)));

@@ -6,7 +6,10 @@
 <a href="mailto:yadav.rana@outlook.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><img src="assets/btn-email-light.svg" width="148" height="40" alt="Email"></picture></a>
 </p>
 
-I'm a founding full-stack engineer at **Lexi** (YC '25), an AI platform for legal work. I joined in July 2025 as one of the first engineers, which has meant working wherever the product needed me: the web app, the mobile app, the backend, the AI agents and the website.
+<p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/portrait-dark.svg"><img src="assets/portrait-light.svg" align="right" width="180" height="180" alt="Dot-matrix portrait of Yadav Rana"></picture>
+I'm a founding full-stack engineer at <b>Lexi</b> (YC '25), an AI platform for legal work. I joined in July 2025 as one of the first engineers, which has meant working wherever the product needed me: the web app, the mobile app, the backend, the AI agents and the website.
+</p>
 
 I've picked up AI engineering along the way. I can build with it, I'm not an expert in it, and I'm still learning.
 
