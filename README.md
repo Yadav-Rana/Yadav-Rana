@@ -34,19 +34,6 @@ In 17 months that is **1,000+ pull requests merged** and **8,500+ commits** acro
 <p><img src="assets/icon-site.svg" width="20" height="20" align="absmiddle" alt="">&nbsp; <b>Website.</b> Built the marketing site from its first commit: 80 pages, the redesign from Figma, SEO and performance.</p>
 <p><img src="assets/icon-more.svg" width="20" height="20" align="absmiddle" alt="">&nbsp; <b>And the rest.</b> Word, Outlook and Google Docs add-ins, email and calendar integrations, a WhatsApp bot, and a desktop time tracker in Rust.</p>
 
-<h3><img src="assets/icon-projects.svg" width="20" height="20" align="absmiddle" alt="">&nbsp; Side projects</h3>
-
-What I build after hours, mostly to find out how something works.
-
-<p>
-<a href="https://github.com/Yadav-Rana/LearnInsight"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-learninsight-dark.svg"><img src="assets/project-learninsight-light.svg" width="416" alt="LearnInsight. Teachers upload a syllabus and Gemini turns it into quizzes. Every teacher runs a private classroom and sees where each student is stuck. Next.js, TypeScript, Express, MongoDB, Gemini."></picture></a>
-<a href="https://github.com/Yadav-Rana/Capstone-Project"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-sehat-sathi-dark.svg"><img src="assets/project-sehat-sathi-light.svg" width="416" alt="Sehat Sathi, my MCA capstone, in progress. Reads messy lab reports and prescriptions, logs vitals by voice, and gives your doctor a clear trend summary. Next.js, FastAPI, Postgres, OCR, Whisper."></picture></a>
-<a href="https://github.com/Yadav-Rana/IDS-With-ML"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-ids-with-ml-dark.svg"><img src="assets/project-ids-with-ml-light.svg" width="416" alt="IDS with ML. Flags network traffic as normal or attack. A Random Forest pipeline on NSL-KDD, cut from 122 features to 25, behind a FastAPI service. Python, scikit-learn, FastAPI, React."></picture></a>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-mini-waf-dark.svg"><img src="assets/project-mini-waf-light.svg" width="416" alt="Mini Web Application Firewall, in a private repository. A reverse proxy that inspects every request and response: SQL injection, XSS, path traversal, rate limits and data-leak masking. Python, Flask, Docker."></picture>
-</p>
-
-[Chlo](https://github.com/Yadav-Rana/Chlo-RideSharing) (real-time ride sharing), [AI Trip Planner](https://github.com/Yadav-Rana/AI-Trip-Planner) and [Weatherix](https://github.com/Yadav-Rana/WeatherixWeatherApp) (Android) are in the pinned repositories below.
-
 <h3><img src="assets/icon-stack.svg" width="20" height="20" align="absmiddle" alt="">&nbsp; What I work with</h3>
 
 One toolkit, for work and side projects alike. I build with AI coding agents every day, Claude Code most of all. They let a small team cover a wide surface, and they leave me more time to decide what to build.

@@ -61,29 +61,6 @@ const MILESTONES = [
   { month: '2025-07', label: 'Joined Lexi', row: 0 },
 ];
 
-const PROJECTS = [
-  {
-    slug: 'learninsight', icon: 'book-open', eyebrow: 'AI · EDTECH', title: 'LearnInsight', status: 'public',
-    text: 'Teachers upload a syllabus and Gemini turns it into quizzes. Every teacher runs a private classroom and sees where each student is stuck.',
-    stack: 'Next.js · TypeScript · Express · MongoDB · Gemini',
-  },
-  {
-    slug: 'sehat-sathi', icon: 'heart-pulse', eyebrow: 'MCA CAPSTONE · HEALTH', title: 'Sehat Sathi', status: 'public',
-    text: 'Reads messy lab reports and prescriptions, logs vitals by voice, and gives your doctor a clear trend summary. In progress.',
-    stack: 'Next.js · FastAPI · Postgres · OCR · Whisper',
-  },
-  {
-    slug: 'ids-with-ml', icon: 'radar', eyebrow: 'MACHINE LEARNING · SECURITY', title: 'IDS with ML', status: 'public',
-    text: 'Flags network traffic as normal or attack. A Random Forest pipeline on NSL-KDD, cut from 122 features to 25, behind a FastAPI service.',
-    stack: 'Python · scikit-learn · FastAPI · React',
-  },
-  {
-    slug: 'mini-waf', icon: 'shield-check', eyebrow: 'WEB SECURITY', title: 'Mini Web Application Firewall', status: 'private',
-    text: 'A reverse proxy that inspects every request and response: SQL injection, XSS, path traversal, rate limits and data-leak masking.',
-    stack: 'Python · Flask · Docker',
-  },
-];
-
 // [label, icon]. A bare name is a Simple Icons brand mark, "l:" is a Lucide icon.
 const STACK = [
   { slug: 'frontend', title: 'FRONTEND & MOBILE', items: [['React', 'react'], ['Next.js', 'nextdotjs'], ['TypeScript', 'typescript'], ['Tailwind CSS', 'tailwindcss'], ['Redux Toolkit', 'redux'], ['TanStack Query', 'reactquery'], ['React Native', 'react'], ['Expo', 'expo'], ['Framer Motion', 'framer']] },
@@ -94,7 +71,7 @@ const STACK = [
 
 // Small accent icons used beside headings and list rows in the README.
 const README_ICONS = {
-  now: 'zap', activity: 'chart-column', projects: 'moon-star', stack: 'layers', journey: 'route',
+  now: 'zap', activity: 'chart-column', stack: 'layers', journey: 'route',
   web: 'app-window', agents: 'bot', backend: 'server', mobile: 'smartphone', site: 'globe', more: 'puzzle',
 };
 
@@ -139,15 +116,6 @@ function icon(name, x, y, size, color) {
 }
 function lucide(name, x, y, size, color, extra = '') {
   return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"${extra}>${ICONS.lucide[name]}</svg>`;
-}
-function wrap(text, max) {
-  const lines = [];
-  let line = '';
-  for (const word of text.split(' ')) {
-    if (line && (line + ' ' + word).length > max) { lines.push(line); line = word; } else line = line ? line + ' ' + word : word;
-  }
-  if (line) lines.push(line);
-  return lines;
 }
 const svgOpen = (w, h, label) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">`;
 const cardRect = (w, h, t, r = 14) => `<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="${r}" fill="${t.card}" stroke="${t.border}"/>`;
@@ -526,24 +494,6 @@ ${out}
 </svg>`;
 }
 
-function project(t, p) {
-  const W = 416, H = 204, P = 24;
-  const text = wrap(p.text, 56).slice(0, 4).map((line, i) => `<text x="${P}" y="${112 + i * 20}" font-family="${SANS}" font-size="13.5" fill="${t.muted}">${esc(line)}</text>`).join('');
-  const status = p.status === 'private'
-    ? `${lucide('lock', W - P - 76, 27, 14, t.faint)}<text x="${W - P}" y="39" text-anchor="end" font-family="${MONO}" font-size="11" letter-spacing="1.2" fill="${t.faint}">PRIVATE</text>`
-    : lucide('arrow-up-right', W - P - 18, 25, 18, t.accent);
-  return `${svgOpen(W, H, `${p.title}. ${p.text} Built with ${p.stack.replace(/ · /g, ', ')}.`)}
-${cardRect(W, H, t)}
-<rect x="${P}" y="20" width="32" height="32" rx="9" fill="${t.panel}"/>
-${lucide(p.icon, P + 7, 27, 18, t.accent)}
-<text x="${P + 44}" y="40" font-family="${MONO}" font-size="10.5" letter-spacing="1.6" fill="${t.faint}">${esc(p.eyebrow)}</text>
-${status}
-<text x="${P}" y="84" font-family="${SANS}" font-size="20" font-weight="600" letter-spacing="-0.2" fill="${t.ink}">${esc(p.title)}</text>
-${text}
-<text x="${P}" y="${H - 20}" font-family="${MONO}" font-size="10.5" fill="${t.faint}">${esc(p.stack)}</text>
-</svg>`;
-}
-
 function stack(t, group, index) {
   const W = 416, H = 166, P = 24;
   const items = group.items.map(([label, name], i) => {
@@ -586,7 +536,6 @@ const write = (name, svg) => writeFileSync(join(OUT, name), svg.replace(/\n+/g, 
 for (const [mode, t] of Object.entries(THEMES)) {
   write(`header-${mode}.svg`, header(t));
   write(`activity-${mode}.svg`, activity(t, stats));
-  for (const p of PROJECTS) write(`project-${p.slug}-${mode}.svg`, project(t, p));
   STACK.forEach((g, i) => write(`stack-${g.slug}-${mode}.svg`, stack(t, g, i)));
   for (const b of BUTTONS) write(`btn-${b.slug}-${mode}.svg`, button(t, b));
 }
