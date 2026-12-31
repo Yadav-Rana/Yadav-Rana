@@ -1,39 +1,72 @@
-### Namaste, I'm Yadav Rana
+<a href="https://yadav-rana.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img src="assets/header-light.svg" width="100%" alt="Yadav Rana. Founding full-stack engineer at Lexi (YC '25)."></picture></a>
 
-## 💫 About Me:
-<ul>
-  <li>I’m currently working on enhancing my skills in full-stack web development using the MERN stack.</li>
-  <li>I’m looking to collaborate on real-world web development projects and open-source contributions.</li>
-  <li>I’m looking for help with system design fundamentals and backend optimization.</li>
-  <li>I’m currently learning more about React, Node.js, and system design fundamentals.</li>
-  <li>Ask me about full-stack development, MERN projects, or building scalable apps.</li>
-<ul>
+<p>
+<a href="https://yadav-rana.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><img src="assets/btn-portfolio-light.svg" width="148" height="40" alt="Portfolio"></picture></a>
+<a href="https://linkedin.com/in/yadav-rana"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" width="148" height="40" alt="LinkedIn"></picture></a>
+<a href="mailto:yadav.rana@outlook.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><img src="assets/btn-email-light.svg" width="148" height="40" alt="Email"></picture></a>
+</p>
 
+I'm a founding full-stack engineer at **Lexi** (YC '25), an AI platform for legal work. I joined in July 2025 as one of the first engineers, which has meant working wherever the product needed me: the web app, the mobile app, the backend, the AI agents and the website.
 
-## 🌐 Socials:
-[![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://instagram.com/yadav.rana333) [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/yadav-rana) [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:yadav.rana@outlook.com) 
+I've picked up AI engineering along the way. I can build with it, I'm not an expert in it, and I'm still learning.
 
-# 💻 Tech Stack:
-![C](https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white) ![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![Markdown](https://img.shields.io/badge/markdown-%23000000.svg?style=for-the-badge&logo=markdown&logoColor=white) ![PHP](https://img.shields.io/badge/php-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white) ![PowerShell](https://img.shields.io/badge/PowerShell-%235391FE.svg?style=for-the-badge&logo=powershell&logoColor=white) ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![R](https://img.shields.io/badge/r-%23276DC3.svg?style=for-the-badge&logo=r&logoColor=white) ![Windows Terminal](https://img.shields.io/badge/Windows%20Terminal-%234D4D4D.svg?style=for-the-badge&logo=windows-terminal&logoColor=white) ![Bash Script](https://img.shields.io/badge/bash_script-%23121011.svg?style=for-the-badge&logo=gnu-bash&logoColor=white) ![DaisyUI](https://img.shields.io/badge/daisyui-5A0EF8?style=for-the-badge&logo=daisyui&logoColor=white) ![Context-API](https://img.shields.io/badge/Context--Api-000000?style=for-the-badge&logo=react) ![Bootstrap](https://img.shields.io/badge/bootstrap-%238511FA.svg?style=for-the-badge&logo=bootstrap&logoColor=white) ![JWT](https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=JSON%20web%20tokens) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white) ![Socket.io](https://img.shields.io/badge/Socket.io-black?style=for-the-badge&logo=socket.io&badgeColor=010101) ![SASS](https://img.shields.io/badge/SASS-hotpink.svg?style=for-the-badge&logo=SASS&logoColor=white) ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white) ![WordPress](https://img.shields.io/badge/WordPress-%23117AC9.svg?style=for-the-badge&logo=WordPress&logoColor=white) ![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white) ![React Router](https://img.shields.io/badge/React_Router-CA4245?style=for-the-badge&logo=react-router&logoColor=white) ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white) ![Netlify](https://img.shields.io/badge/netlify-%23000000.svg?style=for-the-badge&logo=netlify&logoColor=#00C7B7) ![Render](https://img.shields.io/badge/Render-%46E3B7.svg?style=for-the-badge&logo=render&logoColor=white) ![Firebase](https://img.shields.io/badge/firebase-%23039BE5.svg?style=for-the-badge&logo=firebase) ![Apache](https://img.shields.io/badge/apache-%23D42029.svg?style=for-the-badge&logo=apache&logoColor=white) ![Nginx](https://img.shields.io/badge/nginx-%23009639.svg?style=for-the-badge&logo=nginx&logoColor=white) ![Firebase](https://img.shields.io/badge/firebase-a08021?style=for-the-badge&logo=firebase&logoColor=ffcd34) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![SQLite](https://img.shields.io/badge/sqlite-%2307405e.svg?style=for-the-badge&logo=sqlite&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white) ![Adobe Acrobat Reader](https://img.shields.io/badge/Adobe%20Acrobat%20Reader-EC1C24.svg?style=for-the-badge&logo=Adobe%20Acrobat%20Reader&logoColor=white) ![Adobe](https://img.shields.io/badge/adobe-%23FF0000.svg?style=for-the-badge&logo=adobe&logoColor=white) ![Adobe Creative Cloud](https://img.shields.io/badge/Adobe%20Creative%20Cloud-DA1F26.svg?style=for-the-badge&logo=Adobe%20Creative%20Cloud&logoColor=white) ![Adobe Lightroom](https://img.shields.io/badge/Adobe%20Lightroom-31A8FF.svg?style=for-the-badge&logo=Adobe%20Lightroom&logoColor=white) ![Adobe Photoshop](https://img.shields.io/badge/adobe%20photoshop-%2331A8FF.svg?style=for-the-badge&logo=adobe%20photoshop&logoColor=white) ![Adobe Fonts](https://img.shields.io/badge/Adobe%20Fonts-000B1D.svg?style=for-the-badge&logo=Adobe%20Fonts&logoColor=white) ![Adobe Lightroom Classic](https://img.shields.io/badge/Adobe%20Lightroom%20Classic-31A8FF.svg?style=for-the-badge&logo=Adobe%20Lightroom%20Classic&logoColor=white) ![Canva](https://img.shields.io/badge/Canva-%2300C4CC.svg?style=for-the-badge&logo=Canva&logoColor=white) ![Figma](https://img.shields.io/badge/figma-%23F24E1E.svg?style=for-the-badge&logo=figma&logoColor=white) ![Framer](https://img.shields.io/badge/Framer-black?style=for-the-badge&logo=framer&logoColor=blue) ![GitLab CI](https://img.shields.io/badge/gitlab%20CI-%23181717.svg?style=for-the-badge&logo=gitlab&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/github%20actions-%232671E5.svg?style=for-the-badge&logo=githubactions&logoColor=white) ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white) ![GitLab](https://img.shields.io/badge/gitlab-%23181717.svg?style=for-the-badge&logo=gitlab&logoColor=white) ![Cisco](https://img.shields.io/badge/cisco-%23049fd9.svg?style=for-the-badge&logo=cisco&logoColor=black) ![TOR](https://img.shields.io/badge/tor-%237E4798.svg?style=for-the-badge&logo=tor-project&logoColor=white)
+<h3><img src="assets/icon-now.svg" width="20" height="20" align="absmiddle" alt="">&nbsp; Right now</h3>
 
-# 📊 GitHub Stats:
-<!--
-![](https://github-readme-stats.vercel.app/api?username=Yadav-Rana&theme=dracula&hide_border=false&include_all_commits=true&count_private=true)<br/> -->
-![](https://nirzak-streak-stats.vercel.app/?user=Yadav-Rana&theme=dracula&hide_border=false)<br/>
+- Shipping across web, mobile and backend at Lexi
+- Building Sehat Sathi, my MCA capstone: an AI companion that makes lab reports and prescriptions readable
+- Getting better at AI engineering one small build at a time
 
-![](https://github-readme-stats.vercel.app/api/top-langs/?username=Yadav-Rana&theme=dracula&hide_border=false&include_all_commits=true&count_private=true&layout=compact)
+<h3><img src="assets/icon-activity.svg" width="20" height="20" align="absmiddle" alt="">&nbsp; Activity</h3>
 
+Most of my commits land in private repositories on my work account, [Yadav-Lexi](https://github.com/Yadav-Lexi), so the graph GitHub draws for this profile shows only a small part of the picture. This one adds both accounts together.
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img src="assets/activity-light.svg" width="100%" alt="At Lexi since July 2025: 1,000+ pull requests merged, 8,500+ commits, 20+ codebases and 140+ production releases. Below that, a day-by-day heatmap of my personal and work accounts together, and a month-by-month chart since 2023."></picture>
 
-### ✍️ Random Dev Quote
-![](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=radical)
+In 17 months that is **1,000+ pull requests merged** and **8,500+ commits** across **20+ codebases**, with **140+ production releases**. What it covers:
 
-<!--
+<p><img src="assets/icon-web.svg" width="20" height="20" align="absmiddle" alt="">&nbsp; <b>Web app.</b> Lead contributor to the Next.js app, with over half of all commits. 90+ product screens across AI chat, drafting, contract review and case tracking. Cut the main bundle by 70%.</p>
+<p><img src="assets/icon-agents.svg" width="20" height="20" align="absmiddle" alt="">&nbsp; <b>AI agents.</b> 20+ agent tools on LangGraph that let the assistant edit documents, build spreadsheets and presentations, look up cases and run workflows.</p>
+<p><img src="assets/icon-backend.svg" width="20" height="20" align="absmiddle" alt="">&nbsp; <b>Backend.</b> 440+ API endpoints across 9 FastAPI services, on 100+ PostgreSQL tables.</p>
+<p><img src="assets/icon-mobile.svg" width="20" height="20" align="absmiddle" alt="">&nbsp; <b>Mobile.</b> Lead contributor to the iOS and Android app in React Native. 38 versions in four months.</p>
+<p><img src="assets/icon-site.svg" width="20" height="20" align="absmiddle" alt="">&nbsp; <b>Website.</b> Built the marketing site from its first commit: 80 pages, the redesign from Figma, SEO and performance.</p>
+<p><img src="assets/icon-more.svg" width="20" height="20" align="absmiddle" alt="">&nbsp; <b>And the rest.</b> Word, Outlook and Google Docs add-ins, email and calendar integrations, a WhatsApp bot, and a desktop time tracker in Rust.</p>
 
-### 🔝 Top Contributed Repo
-![](https://github-contributor-stats.vercel.app/api?username=Yadav-Rana&limit=5&theme=dark&combine_all_yearly_contributions=true)
--->
----
-[![](https://visitcount.itsvg.in/api?id=Yadav-Rana&icon=0&color=0)](https://visitcount.itsvg.in)
+<h3><img src="assets/icon-projects.svg" width="20" height="20" align="absmiddle" alt="">&nbsp; Side projects</h3>
 
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+What I build after hours, mostly to find out how something works.
+
+<p>
+<a href="https://github.com/Yadav-Rana/LearnInsight"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-learninsight-dark.svg"><img src="assets/project-learninsight-light.svg" width="416" alt="LearnInsight. Teachers upload a syllabus and Gemini turns it into quizzes. Every teacher runs a private classroom and sees where each student is stuck. Next.js, TypeScript, Express, MongoDB, Gemini."></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-sehat-sathi-dark.svg"><img src="assets/project-sehat-sathi-light.svg" width="416" alt="Sehat Sathi, my MCA capstone, in progress in a private repository. Reads messy lab reports and prescriptions, logs vitals by voice, and gives your doctor a clear trend summary. Next.js, FastAPI, Postgres, OCR, Whisper."></picture>
+<a href="https://github.com/Yadav-Rana/IDS-With-ML"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-ids-with-ml-dark.svg"><img src="assets/project-ids-with-ml-light.svg" width="416" alt="IDS with ML. Flags network traffic as normal or attack. A Random Forest pipeline on NSL-KDD, cut from 122 features to 25, behind a FastAPI service. Python, scikit-learn, FastAPI, React."></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-mini-waf-dark.svg"><img src="assets/project-mini-waf-light.svg" width="416" alt="Mini Web Application Firewall, in a private repository. A reverse proxy that inspects every request and response: SQL injection, XSS, path traversal, rate limits and data-leak masking. Python, Flask, Docker."></picture>
+</p>
+
+[Chlo](https://github.com/Yadav-Rana/Chlo-RideSharing) (real-time ride sharing), [AI Trip Planner](https://github.com/Yadav-Rana/AI-Trip-Planner) and [Weatherix](https://github.com/Yadav-Rana/WeatherixWeatherApp) (Android) are in the pinned repositories below.
+
+<h3><img src="assets/icon-stack.svg" width="20" height="20" align="absmiddle" alt="">&nbsp; What I work with</h3>
+
+One toolkit, for work and side projects alike. I build with AI coding agents every day, Claude Code most of all. They let a small team cover a wide surface, and they leave me more time to decide what to build.
+
+<p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-frontend-dark.svg"><img src="assets/stack-frontend-light.svg" width="416" alt="Frontend and mobile: React, Next.js, TypeScript, Tailwind CSS, Redux Toolkit, TanStack Query, React Native, Expo, Framer Motion"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-backend-dark.svg"><img src="assets/stack-backend-light.svg" width="416" alt="Backend and data: Python, FastAPI, SQLAlchemy, Pydantic, PostgreSQL, MongoDB, Node.js, Express, Socket.IO"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-ai-dark.svg"><img src="assets/stack-ai-light.svg" width="416" alt="AI and agents: LangGraph, LangChain, Gemini, Claude, OpenAI, Claude Code, Codex, Cursor, Antigravity"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-shipping-dark.svg"><img src="assets/stack-shipping-light.svg" width="416" alt="Testing and shipping: pytest, Vitest, Jest, Playwright, Docker, Azure, Vercel, Figma, Tauri and Rust"></picture>
+</p>
+
+<details>
+<summary><img src="assets/icon-journey.svg" width="20" height="20" align="absmiddle" alt="">&nbsp; <b>How I got here</b> (click to open)</summary>
+<br>
+
+| When | What |
+| :-- | :-- |
+| Jul&nbsp;2025&nbsp;to&nbsp;now | **Founding full-stack engineer, Lexi (YC '25).** Among the first on the team, owning features end to end across the product. |
+| 2025&nbsp;to&nbsp;now | **MCA, GNA University.** |
+| Sep&nbsp;to&nbsp;Nov&nbsp;2024 | **Software developer intern, Penthara Technologies.** Small business applications inside the Microsoft enterprise ecosystem. |
+| Jun&nbsp;to&nbsp;Aug&nbsp;2024 | **Full-stack trainee, CyberYaan.** Intensive MERN training with a team-built project. |
+| 2022&nbsp;to&nbsp;2025 | **BCA, GNA University.** |
+
+</details>
+
+<sub>The images on this page are generated by <a href="scripts/build.mjs">scripts/build.mjs</a>. Brand icons are from Simple Icons, interface icons from Lucide.</sub>
